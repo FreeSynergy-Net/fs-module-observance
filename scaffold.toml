@@ -1,0 +1,16 @@
+# Placeholder so the gates run in data mode while this repo has no crate yet (a repo without Cargo.toml needs scaffold.toml).
+# REMOVE this file in the same commit that adds the first Cargo.toml; the gates then run the full Rust set.
+schema = 2
+
+[program]
+name = "observance-module"
+version = "0.0.1"
+starter_min = "0.0.26"
+skeleton = "0.1.0"
+capability = "observance-module"
+summary = { en = "Observance module" }
+description = { en = "The observance module (placeholder until the first crate exists)." }
+categories = ["Utility"]
+
+[ci]
+release = "75d96558f59120bd64f752a2d91952bf788032cd"
