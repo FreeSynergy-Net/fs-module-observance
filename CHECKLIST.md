@@ -14,3 +14,12 @@ These are the open items for this repo.
 - [ ] Release caller (package build) once OB-2 has content.
 
 Prepared with the help of an AI assistant (Claude).
+- [ ] 21.12. Keep local corrections of imported rules as data · Records under the same licence, never code
+- [ ] 21.12. Name-day data per region · a NameDay kind with data per region, after the licence check of the lists
+- [ ] 21.12. OB-2: module core and importer · Kinds Holiday, FastPeriod, RestTime, FoodRule; date rules as objects; commands observance.on, list and get; waits for OB-1 and the place service
+- [ ] 21.12. OB-3: conditions crate fs-observance-conditions · Leaf kinds observance.public-holiday and observance.named; answers Open when no place, no rule set or date not announced
+- [ ] 21.12. OB-4: traditions as data · Western and Orthodox Christian, Jewish and Islamic main dates; announced dates shown as expected
+- [ ] 21.12. OB-5: practice condition · Answers follow the visibility of the asking person; no service seat may read a practice; full review before release
+- [ ] 21.12. Release caller once OB-2 has content
+- [ ] 21.12. Remove the placeholder scaffold.toml · In the same commit that adds the first Cargo.toml
+- [ ] 21.12. Rule shape for the data package importer · Per country: names, dayoff, zones, langs, days or states; examples fixed date, Easter offset, nth weekday, relative weekday; DE, AT, CH and US first
