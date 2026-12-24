@@ -4,7 +4,7 @@ The observance module: the one source of truth for what is observed where and wh
 
 ## Status
 
-Nothing is built yet. This repo holds the idea and its open items (see CHECKLIST.md).
+Two libraries live here as a workspace: `fs-module-observance-sun` (sunrise, sunset, solar noon, twilight) and `fs-module-observance-calendar-systems` (calendar systems and Easter). The module itself is not built yet; the open items are in CHECKLIST.md.
 
 ## Part of FreeSynergy
 

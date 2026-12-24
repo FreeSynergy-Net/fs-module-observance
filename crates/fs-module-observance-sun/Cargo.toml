@@ -1,0 +1,16 @@
+[package]
+name = "fs-module-observance-sun"
+description = "Sun times for a point and a day: sunrise, sunset, solar noon and twilight, with polar day and night as an answer"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+publish = ["freesynergy"]
+
+[dependencies]
+# The base kinds (`GeoPoint`, `Utc`, `Date`, `Measure`, `UnitRef`); no second point type here.
+fs-kernel-types = { version = "0.2.5", registry = "freesynergy" }
+# The foreign crate stays behind this crate: no type of it is in a public signature. SPA (NREL), pinned exactly.
+# No `jiff`: instants are `fs_kernel_types::Utc`.
+solar-positioning = { version = "=0.8.0", default-features = false, features = ["std"] }

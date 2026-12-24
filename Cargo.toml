@@ -1,0 +1,12 @@
+[workspace]
+resolver = "2"
+members = ["crates/fs-module-observance-sun", "crates/fs-module-observance-calendar-systems"]
+
+[workspace.package]
+version = "0.0.1"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+# The project floor: the 0.8.6 kernel crates this workspace depends on need 1.95; the foreign crates need less
+# (solar-positioning 1.85, icu_calendar 2.4.0 1.88, computus 2.0.0 1.81), so nothing else raises it.
+rust-version = "1.95"
+repository = "https://github.com/FreeSynergy-Net/fs-module-observance"

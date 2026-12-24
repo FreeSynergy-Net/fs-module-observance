@@ -1,0 +1,16 @@
+[package]
+name = "fs-module-observance-calendar-systems"
+description = "Converts a day between calendar systems (Hebrew, Islamic, Julian, Chinese and more) and computes Western and Orthodox Easter"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+publish = ["freesynergy"]
+
+[dependencies]
+# The one date type (`Date`) and the shared failure shape (`Coded`); no second date type here.
+fs-kernel-types = { version = "0.2.5", registry = "freesynergy" }
+# The foreign crates stay behind this crate: no type of theirs is in a public signature.
+icu_calendar = { version = "=2.4.0", default-features = false, features = ["compiled_data"] }
+computus = { version = "=2.0.0" }
