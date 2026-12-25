@@ -1,6 +1,6 @@
 //! Why a sun time cannot be given, as codes (ADR 0057).
 //!
-//! Pattern: Value object – the catalog of this crate behind the shared `ErrorCode` of `fs-types`; a failure is a
+//! Pattern: Value object – the catalog of this crate behind the shared `ErrorCode` of `fs-kernel-types`; a failure is a
 //! `Coded<SunCode>`, and the program words it under `sun-error-<name>`.
 
 use fs_kernel_types::coded::{Coded, ErrorCode};
