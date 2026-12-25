@@ -63,5 +63,7 @@ These are the open items for this repo.
 - [ ] 25.12. Temporary home (user decision 25.12.): `fs-module-observance-calendar-systems` goes into the calendar module, `fs-module-observance-sun` and a moon library into the weather module (fs-module-weather); celebrations show in the calendar only as dates, rituals are a later separate program; holiday dates stay data (fs-data-holidays, the importer here). The move waits until those module pairs exist; the card lives in fs-calendars.
 - [ ] 25.12. Research card (Haiku helper, not started): a source for moon data and for rule sets of religious feasts.
 - [ ] 25.12. Week and weekday for the calendar systems (pointer; the card lives in fs-calendars) · `fs-module-observance-calendar-systems` has no week and no weekday yet: week length, first day of the week and weekend as data per system, needed by the calendars grid (user idea of 25.12.).
+- [ ] 25.12. Every shipped system has offset 0 (index 0 = Monday) for now; each registry row must carry its own day 0 (the Hebrew and Islamic weeks count from Sunday) before day names bind to indices.
+- [ ] 25.12. `Week::weekday_of` ignores `WeekRule`; once a `month-bound` row can exist it must follow the rule or refuse it.
 
 Prepared with the help of an AI assistant (Claude).

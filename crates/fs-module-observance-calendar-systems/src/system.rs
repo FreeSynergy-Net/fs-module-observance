@@ -8,7 +8,7 @@ use std::fmt;
 use fs_kernel_types::Date;
 use fs_kernel_types::coded::Coded;
 
-use crate::{CalendarCode, Fields, registry};
+use crate::{CalendarCode, Fields, MonthShape, SystemMonth, Week, registry};
 
 /// One calendar system, able to turn a Gregorian day into its own numbers and back.
 ///
@@ -29,6 +29,74 @@ pub trait System: Send + Sync {
     /// [`CalendarCode::NoSuchDate`] if the day does not exist in this system; [`CalendarCode::OutOfRange`] if it
     /// exists but has no date in the years 0000 to 9999 of the shared date type.
     fn day_of(&self, fields: Fields) -> Result<Date, Coded<CalendarCode>>;
+
+    /// The week of this system (its length, the weekday of the shared day-count epoch, the rule): data of the registry row.
+    fn week(&self) -> Week;
+
+    /// The weekday of a Gregorian day as an index below the week length, counted from the system's own day 0.
+    ///
+    /// The day number is a signed count of days from one Gregorian epoch, so days before it stay correct.
+    ///
+    /// # Errors
+    /// [`CalendarCode::OutOfRange`] if the system cannot count that day.
+    fn weekday(&self, day: Date) -> Result<u8, Coded<CalendarCode>> {
+        self.fields_of(day)?;
+        Ok(self.week().weekday_of(day))
+    }
+
+    /// The months of one year in the system's own order, each with its leap flag (Hebrew leap years have 13).
+    ///
+    /// Found by walking the days of the year with `fields_of`, so the system's own successor rules decide the order.
+    ///
+    /// # Errors
+    /// [`CalendarCode::OutOfRange`] if the year lies outside the shared date type; [`CalendarCode::NoSuchDate`] if the year has no day 1.
+    fn months_of(&self, year: i32) -> Result<Vec<SystemMonth>, Coded<CalendarCode>> {
+        let first = self.day_of(Fields::new(year, SystemMonth::new(1)?, 1))?;
+        let mut months: Vec<SystemMonth> = Vec::new();
+        let mut day = first;
+        loop {
+            let fields = self.fields_of(day)?;
+            if fields.year() != year {
+                break;
+            }
+            if months.last() != Some(&fields.month()) {
+                months.push(fields.month());
+            }
+            match day.plus_days(1) {
+                Some(next) => day = next,
+                None => break,
+            }
+        }
+        Ok(months)
+    }
+
+    /// The shape of one month: its weekday of day 1 and its number of days; the successor month is the system's own.
+    ///
+    /// # Errors
+    /// [`CalendarCode::NoSuchDate`] if the year does not have that month; [`CalendarCode::OutOfRange`] outside the date type.
+    fn month_shape(
+        &self,
+        year: i32,
+        month: SystemMonth,
+    ) -> Result<MonthShape, Coded<CalendarCode>> {
+        let months = self.months_of(year)?;
+        let at = months.iter().position(|m| *m == month).ok_or_else(|| {
+            CalendarCode::NoSuchDate
+                .failure()
+                .with_text("system", self.name())
+        })?;
+        let first = self.day_of(Fields::new(year, month, 1))?;
+        let next_first = match months.get(at + 1) {
+            Some(next) => self.day_of(Fields::new(year, *next, 1))?,
+            None => self.day_of(Fields::new(year + 1, SystemMonth::new(1)?, 1))?,
+        };
+        let days = u8::try_from(first.days_until(&next_first)).map_err(|_| {
+            CalendarCode::OutOfRange
+                .failure()
+                .with_text("system", self.name())
+        })?;
+        Ok(MonthShape::new(month, self.week().weekday_of(first), days))
+    }
 }
 
 /// The checked name of a calendar system. Only names of the registry exist as values.

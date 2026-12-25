@@ -19,6 +19,10 @@ pub enum CalendarCode {
     OutOfRange,
     /// The year is outside 1583 to 9999, the years the computus is defined for.
     EasterYear,
+    /// A week rule that the registry does not know (only `continuous` and `month-bound` exist).
+    WeekRule,
+    /// A weekday index at or past the length of the week.
+    WeekIndex,
 }
 
 impl ErrorCode for CalendarCode {
@@ -30,6 +34,8 @@ impl ErrorCode for CalendarCode {
         Self::NoSuchDate,
         Self::OutOfRange,
         Self::EasterYear,
+        Self::WeekRule,
+        Self::WeekIndex,
     ];
 
     fn as_str(self) -> &'static str {
@@ -39,6 +45,8 @@ impl ErrorCode for CalendarCode {
             Self::NoSuchDate => "no-such-date",
             Self::OutOfRange => "out-of-range",
             Self::EasterYear => "easter-year",
+            Self::WeekRule => "week-rule",
+            Self::WeekIndex => "week-index",
         }
     }
 }

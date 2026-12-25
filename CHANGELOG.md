@@ -13,6 +13,8 @@
 
 ### fs-module-observance-calendar-systems (carried over)
 
+- Added (AI-written, Claude Sonnet 5.5): the week of a system and the shape of a month. `Week` (length, offset, `WeekRule`: `continuous` or `month-bound`, an unknown word is refused with `CalendarCode::WeekRule`), `WeekPreference` (the person's first day and weekend, checked below the week length, `CalendarCode::WeekIndex`), `MonthShape` (weekday of day 1, days, `rows` of the grid), and on the trait `System`: `week`, `weekday`, `months_of` (ordered `SystemMonth` of a year, leap months included) and `month_shape`. Weekday indices use one signed day count and `rem_euclid`; every shipped system is a continuous 7-day week with Monday as index 0. Two new codes, so `CalendarCode` grows (non-exhaustive). Nothing was released, so this breaks nobody.
+
 - Changed (AI-written, Claude Sonnet 5.5, c8; C10 MSRV order; nothing was released, so this breaks nobody): `rust-version` is 1.95, the project floor (it said 1.89). The dependency is fs-kernel-types 0.2.5.
 - `fs-module-observance-calendar-systems`: `CalendarSystem` (15 systems by BCP 47 keyword, one registry over ICU4X), `SystemDate`
   (checked day, converts to and from the shared `Date`), `Computus` with `Western` and `Orthodox` Easter over the

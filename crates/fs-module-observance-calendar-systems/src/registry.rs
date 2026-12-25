@@ -11,7 +11,7 @@ use fs_kernel_types::{BasicValue, Date};
 use icu_calendar::types::{Month, YearInput};
 use icu_calendar::{AnyCalendar, AnyCalendarKind, Date as IcuDate, Iso, Ref};
 
-use crate::{CalendarCode, Fields, System, SystemMonth};
+use crate::{CalendarCode, Fields, System, SystemMonth, Week};
 
 /// The keyword of the Gregorian calendar.
 pub(crate) const GREGORIAN: &str = "gregory";
@@ -100,6 +100,11 @@ impl IcuSystem {
 impl System for IcuSystem {
     fn name(&self) -> &'static str {
         self.name
+    }
+
+    fn week(&self) -> Week {
+        // All shipped systems count a continuous seven-day week over the Gregorian days; the epoch day (a Monday) is index 0.
+        Week::shipped(7, 0)
     }
 
     fn fields_of(&self, day: Date) -> Result<Fields, Coded<CalendarCode>> {
