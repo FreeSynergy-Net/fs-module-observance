@@ -60,5 +60,8 @@ These are the open items for this repo.
 - [x] 21.12. Remove the placeholder scaffold.toml · In the same commit that adds the first Cargo.toml (done 25.12.2026)
 - [ ] 21.12. Rule shape for the data package importer · Per country: names, dayoff, zones, langs, days or states; examples fixed date, Easter offset, nth weekday, relative weekday; DE, AT, CH and US first
 - [ ] 25.12. After the fold has landed: archive or delete the old repos fs-lib-sun and fs-lib-calendar-systems, and until then point their READMEs here (A4 K1; the deletion is the user's script, nobody else deletes)
+- [ ] 25.12. Temporary home (user decision 25.12.): `fs-module-observance-calendar-systems` goes into the calendar module, `fs-module-observance-sun` and a moon library into the weather module (fs-module-weather); celebrations show in the calendar only as dates, rituals are a later separate program; holiday dates stay data (fs-data-holidays, the importer here). The move waits until those module pairs exist; the card lives in fs-calendars.
+- [ ] 25.12. Research card (Haiku helper, not started): a source for moon data and for rule sets of religious feasts.
+- [ ] 25.12. Week and weekday for the calendar systems (pointer; the card lives in fs-calendars) · `fs-module-observance-calendar-systems` has no week and no weekday yet: week length, first day of the week and weekend as data per system, needed by the calendars grid (user idea of 25.12.).
 
 Prepared with the help of an AI assistant (Claude).
